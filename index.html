@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f7fc8">
+<title>Skipass gültig ✓ – Griebel-Tours Après-Ski</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  /* =========================================================
+     HIER ANPASSEN – Partyname, Datum, Ort, Gags
+     ========================================================= */
+  :root{
+    --green:#16c172;
+    --green-dark:#0b3d2e;
+    --red:#e63946;
+    --cream:#fff8ee;
+    --wood:#6b3f1f;
+    --ink:#1b1b1b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    color:var(--ink);
+    background:linear-gradient(180deg,#2f7fc8 0%,#5fa6e0 45%,#a9d4f2 80%,#e8f4fc 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    display:flex;align-items:center;justify-content:center;
+    padding:24px 16px 40px;
+    overflow-x:hidden;
+    animation:bgpulse 2.4s ease-in-out infinite;
+  }
+  @keyframes bgpulse{
+    0%,100%{filter:saturate(1)}
+    50%{filter:saturate(1.25) brightness(1.06)}
+  }
+  #snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+
+  .ticket{
+    position:relative;z-index:1;
+    width:100%;max-width:420px;
+    background:var(--cream);
+    border-radius:22px;
+    box-shadow:0 20px 50px rgba(0,0,0,.45);
+    overflow:hidden;
+  }
+  /* Rot-weißes Hüttenband oben */
+  .band{
+    height:14px;
+    background:repeating-linear-gradient(90deg,var(--red) 0 22px,#fff 22px 44px);
+  }
+  .head{
+    text-align:center;padding:20px 20px 16px;
+    background:
+      repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 2px,transparent 2px 9px),
+      linear-gradient(180deg,#e9c48f,#d6a467);
+    border-bottom:4px solid #a8743f;
+  }
+  .eyebrow{
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--wood);font-weight:800;
+  }
+  .party{
+    font-family:Bungee,Impact,sans-serif;
+    font-size:30px;line-height:1.05;margin-top:6px;color:#c1121f;
+    text-shadow:0 2px 0 rgba(255,255,255,.5);
+  }
+  .date{margin-top:8px;font-weight:800;color:#3b2412}
+  .sub{margin-top:4px;font-weight:600;color:#5a3a1c;font-size:14px}
+
+  /* Großer grüner Gültig-Block */
+  .valid{
+    margin:18px 18px 0;
+    background:var(--green);
+    color:#fff;border-radius:16px;
+    padding:22px 16px 18px;text-align:center;
+    position:relative;overflow:hidden;
+    animation:glow 1.6s ease-in-out infinite;
+  }
+  @keyframes glow{
+    0%,100%{box-shadow:0 0 0 0 rgba(22,193,114,.6)}
+    50%{box-shadow:0 0 0 10px rgba(22,193,114,0)}
+  }
+  .valid::after{ /* wandernder Glanz – wie bei echten Ticket-Apps */
+    content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
+    animation:shine 2.8s linear infinite;
+  }
+  @keyframes shine{to{left:130%}}
+  .check{
+    width:76px;height:76px;border-radius:50%;
+    background:#fff;color:var(--green);
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 10px;font-size:46px;font-weight:800;
+    animation:pop .6s cubic-bezier(.2,1.6,.4,1) both;
+  }
+  @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+  .valid h1{font-family:Bungee,Impact,sans-serif;font-size:30px;letter-spacing:.02em}
+  .valid p{font-weight:600;opacity:.95;margin-top:4px}
+  .clock{
+    margin-top:12px;font-variant-numeric:tabular-nums;
+    font-size:26px;font-weight:800;letter-spacing:.04em;
+  }
+  .clock small{display:block;font-size:12px;font-weight:600;opacity:.85;letter-spacing:.1em;text-transform:uppercase}
+
+  /* Perforation */
+  .perf{
+    position:relative;height:28px;margin-top:18px;
+  }
+  .perf::before{
+    content:"";position:absolute;left:18px;right:18px;top:50%;
+    border-top:3px dashed #d9cdb8;
+  }
+  .perf span{
+    position:absolute;top:0;width:28px;height:28px;border-radius:50%;
+    background:#7db9e8;
+  }
+  .perf span:first-child{left:-14px}
+  .perf span:last-child{right:-14px}
+
+  .details{padding:6px 22px 4px}
+  .row{
+    display:flex;justify-content:space-between;gap:12px;
+    padding:9px 0;border-bottom:1px solid #eadfcb;font-size:15px;
+  }
+  .row:last-child{border-bottom:0}
+  .row b{color:#7a6a55;font-weight:600}
+  .row span{font-weight:800;text-align:right}
+
+  .actions{padding:14px 18px 22px}
+  button{
+    width:100%;border:0;border-radius:14px;
+    padding:16px;font:800 17px Inter,sans-serif;
+    background:var(--red);color:#fff;cursor:pointer;
+    box-shadow:0 6px 0 #a3222d;transition:transform .08s,box-shadow .08s;
+  }
+  button:active{transform:translateY(4px);box-shadow:0 2px 0 #a3222d}
+  button.used{background:#888;box-shadow:0 6px 0 #5c5c5c}
+  .msg{
+    text-align:center;margin-top:12px;font-weight:600;min-height:22px;color:#444;
+  }
+  .foot{
+    text-align:center;font-size:11px;color:#9a8b74;padding:0 20px 18px;line-height:1.4;
+  }
+  .barcode{
+    height:44px;margin:4px 22px 10px;
+    background:repeating-linear-gradient(90deg,#1b1b1b 0 2px,transparent 2px 4px,#1b1b1b 4px 7px,transparent 7px 9px,#1b1b1b 9px 10px,transparent 10px 13px);
+    border-radius:4px;opacity:.85;
+  }
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+
+<main class="ticket">
+  <div class="band"></div>
+
+  <header class="head">
+    <div class="eyebrow">⛷️ Griebel-Tours · Offizieller Skipass ⛷️</div>
+    <div class="party" id="partyName">„AHL KERCH“</div>
+    <div class="date" id="partyDate">Fr, 11.12.2026 · pünktlich 18:00 Uhr</div>
+    <div class="sub">Feierliche Eröffnung zum 40. Geburtstag 🎂</div>
+  </header>
+
+  <section class="valid">
+    <div class="check">✓</div>
+    <h1>SKIPASS GÜLTIG</h1>
+    <p>Einlass gewährt – auf geht’s zur Hüttengaudi!</p>
+    <div class="clock" id="clock">--:--:--<small>Live-Prüfung</small></div>
+  </section>
+
+  <div class="perf"><span></span><span></span></div>
+
+  <section class="details">
+    <div class="row"><b>Ticket-Nr.</b><span id="ticketNo">#—</span></div>
+    <div class="row"><b>Reiseveranstalter</b><span>Griebel-Tours</span></div>
+    <div class="row"><b>Skigebiet</b><span>Brodenbach</span></div>
+    <div class="row"><b>Skihütte</b><span>„Ahl Kerch“</span></div>
+    <div class="row"><b>Pass-Kategorie</b><span id="category">Hüttengaudi Deluxe</span></div>
+    <div class="row"><b>Gültig für</b><span>1× Jagertee 🍵</span></div>
+    <div class="row"><b>Gepäck</b><span>Skisachen · gute Laune</span></div>
+    <div class="row"><b>Pistenzustand</b><span id="piste">Hervorragend</span></div>
+    <div class="row"><b>Reiseleiter</b><span>Andreas Griebel</span></div>
+  </section>
+
+  <div class="barcode"></div>
+
+  <div class="actions">
+    <button id="drinkBtn">🍻 Freigetränk einlösen</button>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <p class="foot"><b>Ski heil, Gläser hoch und auf geht’s zur Hüttengaudi!</b><br>Buchung bestätigt durch Griebel-Tours. Nicht übertragbar, nicht erstattbar. Bei Verlust des Skipasses bitte einfach trotzdem kommen. Der Reiseleiter haftet nicht für Muskelkater, Gedächtnislücken oder Schlager-Ohrwürmer.</p>
+</main>
+
+<script>
+/* ===================== Einstellungen ===================== */
+const CONFIG = {
+  categories: [
+    "Hüttengaudi Deluxe",
+    "Après-Ski Profi",
+    "Schlager-Elite",
+    "Schirmbar VIP",
+    "Jagertee Platin",
+    "Pistensau Gold",
+    "Geburtstagsgast Premium",
+    "Griebel-Tours Stammkunde"
+  ],
+  piste: ["Pulverschnee","Leicht vereist","Glühweinglatt","Hüttenwarm","Frisch präpariert"],
+  usedMessages: [
+    "Schon eingelöst – netter Versuch 😏",
+    "Abgelehnt. Der Hüttenwirt hat dich gesehen 👀",
+    "Nix da! Nächste Runde zahlst du 🍺",
+    "Der Reiseleiter hat das notiert 📋"
+  ]
+};
+/* ======================================================== */
+
+const store = {
+  get(k){try{return localStorage.getItem(k)}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+};
+const pick = a => a[Math.floor(Math.random()*a.length)];
+
+/* Ticketnummer & Kategorie pro Gerät stabil halten */
+let no = store.get("apres_no");
+if(!no){ no = String(Math.floor(100000+Math.random()*900000)); store.set("apres_no",no); }
+document.getElementById("ticketNo").textContent = "#GT40-" + no;
+
+let cat = store.get("apres_cat");
+if(!cat){ cat = pick(CONFIG.categories); store.set("apres_cat",cat); }
+document.getElementById("category").textContent = cat;
+document.getElementById("piste").textContent = pick(CONFIG.piste);
+
+/* Live-Uhr (macht Screenshots „unbrauchbar“ 😉) */
+const clock = document.getElementById("clock");
+function tick(){
+  const d = new Date();
+  const t = d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  const dt = d.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"});
+  clock.innerHTML = t + "<small>Live-Prüfung · " + dt + "</small>";
+}
+tick(); setInterval(tick,1000);
+
+/* Freigetränk-Gag */
+const btn = document.getElementById("drinkBtn");
+const msg = document.getElementById("msg");
+function markUsed(){ btn.classList.add("used"); btn.textContent = "✗ Freigetränk eingelöst"; }
+if(store.get("apres_drink")) markUsed();
+btn.addEventListener("click",()=>{
+  if(store.get("apres_drink")){
+    msg.textContent = pick(CONFIG.usedMessages);
+  } else {
+    store.set("apres_drink","1");
+    markUsed();
+    msg.textContent = "Prost aufs Geburtstagskind! 🥂 Zeig das an der Bar.";
+    if(navigator.vibrate) navigator.vibrate([80,40,80]);
+  }
+});
+
+/* Schneefall */
+const c = document.getElementById("snow"), ctx = c.getContext("2d");
+let W,H,flakes=[];
+function resize(){
+  W = c.width = innerWidth * devicePixelRatio;
+  H = c.height = innerHeight * devicePixelRatio;
+  c.style.width = innerWidth+"px"; c.style.height = innerHeight+"px";
+  const n = Math.min(160, Math.floor(innerWidth*innerHeight/6000));
+  flakes = Array.from({length:n},()=>({
+    x:Math.random()*W, y:Math.random()*H,
+    r:(Math.random()*2.6+0.8)*devicePixelRatio,
+    s:(Math.random()*0.8+0.4)*devicePixelRatio,
+    w:Math.random()*Math.PI*2
+  }));
+}
+function snow(){
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle="rgba(255,255,255,.85)";
+  for(const f of flakes){
+    f.y += f.s; f.w += 0.01; f.x += Math.sin(f.w)*0.5*devicePixelRatio;
+    if(f.y>H){f.y=-5;f.x=Math.random()*W;}
+    ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();
+  }
+  requestAnimationFrame(snow);
+}
+addEventListener("resize",resize); resize(); snow();
+</script>
+</body>
+</html>
