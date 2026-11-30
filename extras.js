@@ -1,8 +1,7 @@
 "use strict";
 /* ===================== Hier anpassen ===================== */
 const PARTY = {
-  /* TEST! Echter Start: new Date("2026-12-11T18:00:00+01:00") */
-  start: new Date("2026-11-30T20:15:00+01:00"),
+  start: new Date("2026-12-11T18:00:00+01:00"),
   ende:  new Date("2026-12-12T06:00:00+01:00"),
   /* true = Stempelkarte immer offen, false = nur während der Party */
   barOffen: true,
