@@ -1,7 +1,8 @@
 "use strict";
 /* ===================== Hier anpassen ===================== */
 const PARTY = {
-  start: new Date("2026-12-11T18:00:00+01:00"),
+  /* TEST! Echter Start: new Date("2026-12-11T18:00:00+01:00") */
+  start: new Date("2026-11-30T20:15:00+01:00"),
   ende:  new Date("2026-12-12T06:00:00+01:00"),
   /* true = Stempelkarte immer offen, false = nur während der Party */
   barOffen: true,
@@ -144,6 +145,7 @@ function phaseNow(){
 }
 let phase=null, ungueltig=false;
 function paintTicket(){
+  ticket.classList.toggle("vorher",phase==="vorher");
   ticket.classList.toggle("kater",phase==="kater");
   ticket.classList.toggle("ungueltig",ungueltig);
   const [c,t,s] = ungueltig ? ["✗","UNGÜLTIG","Bitte zur Schnapskontrolle!"]
@@ -175,7 +177,7 @@ function paintStamps(){
   $("#level").textContent=levelOf(p); $("#points").textContent=p+(p===1?" Punkt":" Punkte");
   $("#undo").hidden=!s.length;
   document.querySelectorAll("#drinks button").forEach(b=>b.disabled=!barOffen());
-  if(!barOffen()) smsg.textContent = phase==="vorher" ? "Die Bar öffnet am 11.12. um 18 Uhr." : "Die Bar ist zu. Trink ein Wasser!";
+  if(!barOffen()) smsg.textContent = phase==="vorher" ? "Die Bar öffnet, wenn der Countdown abläuft." : "Die Bar ist zu. Trink ein Wasser!";
   else if(smsg.textContent.startsWith("Die Bar")) smsg.textContent="";
 }
 function addStamp(k){
@@ -470,6 +472,7 @@ function foto(titel="40 Jahre · Ahl Kerch", fertig=null){
 /* ---------- Versteckte Gags ---------- */
 let taps=0,tapT=0;
 check.onclick=()=>{
+  if(phase==="vorher") return;
   if(ungueltig) return schnaps();
   const t=Date.now(); taps=t-tapT<900?taps+1:1; tapT=t;
   if(taps>=7){ taps=0; ungueltig=true; paintTicket(); buzz([300,100,300]); schnaps(); }
@@ -480,6 +483,7 @@ function schnaps(){
     btnEl("Schnaps getrunken",done),btnEl("Wasser zählt auch",done,"alt"));
 }
 $(".barcode").onclick=()=>{
+  if(phase==="vorher") return;
   ticket.classList.remove("beep"); void ticket.offsetWidth; ticket.classList.add("beep"); buzz(60);
   try{
     const a=new (window.AudioContext||window.webkitAudioContext)(), o=a.createOscillator(), v=a.createGain();
@@ -509,7 +513,9 @@ function readHash(first){
   if(n){ store.set("apres_name",n); store.set("apres_asked","1"); }
   paintName();
   if(h.has("name") || h.has("ort")) history.replaceState(null,"",location.pathname+location.search);
-  if(o==="andi5"){
+  if(o && phase==="vorher"){
+    dialog("Noch geschlossen!",para("Der Lift läuft noch nicht. Scann den Code nach Ablauf des Countdowns noch mal."));
+  } else if(o==="andi5"){
     const have=list("apres_badges").includes(o);
     const d=dialog("Reiseleiter gefunden!",
       el("div",{className:"big",textContent:have?"🤳 Abzeichen hast du schon. Noch ein Selfie?":"🤳 Deine Aufgabe: Selfie mit dem Reiseleiter!"}),

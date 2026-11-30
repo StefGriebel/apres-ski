@@ -2,6 +2,8 @@
 /* Karte ist höher als der Bildschirm: nicht nach oben hinausschieben */
 body{height:auto;align-items:flex-start}
 .ticket{margin:auto}
+/* Vor Ablauf des Countdowns bleibt der spaßige Teil versteckt */
+.ticket.vorher .prog,.ticket.vorher .actions{display:none}
 .countdown{margin-top:12px;padding-top:10px;border-top:2px dashed rgba(255,255,255,.5);font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
 .name-btn{all:unset;cursor:pointer;font-weight:800;text-align:right;text-decoration:underline dotted;overflow-wrap:anywhere}
 .check{cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
