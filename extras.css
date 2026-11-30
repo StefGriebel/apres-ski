@@ -21,7 +21,9 @@ body{height:auto;align-items:flex-start}
 .stamps{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;min-height:46px;padding:10px;border:2px dashed #d6a467;border-radius:12px;font-size:24px;line-height:1}
 .stamps:empty::before{content:"Noch leer. Das lässt sich ändern.";font-size:14px;line-height:24px;color:#7a6a55}
 .stamps span{animation:pop .4s both}
-.drinks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.drinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}
+.drinks button:last-child:nth-child(3n+1){grid-column:1/-1}
+#drinks h3{font-size:14px;color:#5a3a1c;margin:14px 0 8px}
 button.alt{background:#fff;color:var(--ink);box-shadow:0 4px 0 #d6a467;border:2px solid #d6a467;padding:10px 2px;font-size:13px}
 button.alt:active{box-shadow:0 1px 0 #d6a467}
 button.alt:disabled{opacity:.45;cursor:default}
@@ -66,3 +68,4 @@ button.link{background:none;color:#6b3f1f;box-shadow:none;font-size:13px;padding
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 @media (max-width:400px){.dlg .bingo{margin-inline:-10px;gap:4px}.dlg .bingo button{font-size:11px;padding:1px;letter-spacing:-.02em}}
 @media (max-width:350px){.dlg .bingo button{font-size:10px}}
+@media (max-width:400px){.drinks button.alt{font-size:11px;padding-inline:0}}

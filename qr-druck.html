@@ -6,7 +6,7 @@ button,input{font:inherit;padding:10px 14px}input{max-width:100%}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px}
 section{border:8px solid #e63946;border-radius:14px;padding:16px;text-align:center;break-inside:avoid}
 svg{width:100%;max-width:280px}section p{font-weight:700}#link{overflow-wrap:anywhere}
-@media print{@page{size:A4;margin:15mm}.no{display:none!important}body{padding:0}.grid{display:block;margin:0}section{box-sizing:border-box;height:255mm;break-after:page;display:flex;flex-direction:column;justify-content:center;align-items:center}section:last-child{break-after:auto}svg{width:140mm;max-width:none}section h2{font-size:34pt;margin:0}section p{font-size:20pt}}
+#pin{width:70mm;height:70mm;border-radius:50%;display:block;margin:10mm 0}.no{max-width:100%}@media print{.pin{break-before:page}.nurpin .grid{display:none}.nurpin .pin{break-before:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4;margin:15mm}.no{display:none!important}body{padding:0}.grid{display:block;margin:0}section{box-sizing:border-box;height:255mm;break-after:page;display:flex;flex-direction:column;justify-content:center;align-items:center}section:last-child{break-after:auto}svg{width:140mm;max-width:none}section h2{font-size:34pt;margin:0}section p{font-size:20pt}}
 </style></head><body>
 <div class="no"><h1>QR-Codes für die Schnitzeljagd</h1><p>Beim Drucken wird jeder Code eine A4-Seite. Achtung: Wer diese Seite kennt, kann schummeln.</p><button onclick="print()">Drucken</button>
 <h2>Persönlicher Link</h2><label>Name: <input id="n" placeholder="Uschi"></label><p id="link"></p></div>
@@ -24,5 +24,14 @@ svg{width:100%;max-width:280px}section p{font-weight:700}#link{overflow-wrap:any
 <section><h2>⛷️ Skipass holen</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h37v37H0z"/><path stroke="#000000" d="M4 4.5h7m4 0h2m1 0h1m1 0h1m2 0h2m1 0h7M4 5.5h1m5 0h1m2 0h1m1 0h1m1 0h1m1 0h2m3 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h3m1 0h1m3 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h4m1 0h2m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m3 0h4m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h2m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h3m1 0h1m1 0h1m3 0h3M4 12.5h1m1 0h5m4 0h1m1 0h5m4 0h5M7 13.5h1m3 0h1m2 0h1m2 0h1m2 0h1m2 0h6m3 0h1M5 14.5h2m1 0h3m1 0h1m2 0h2m2 0h2M5 15.5h2m1 0h2m4 0h3m1 0h3m2 0h2m1 0h4m1 0h1M6 16.5h1m1 0h5m2 0h3m1 0h1m1 0h1m1 0h1m5 0h2M6 17.5h4m3 0h1m1 0h3m2 0h1m1 0h2m2 0h3m3 0h1M5 18.5h1m1 0h1m2 0h1m1 0h1m1 0h6m1 0h2m2 0h1m1 0h4M4 19.5h1m1 0h1m4 0h1m4 0h1m1 0h1m3 0h1m1 0h5m2 0h1M6 20.5h1m2 0h2m1 0h2m1 0h1m3 0h5m5 0h2M4 21.5h1m1 0h1m1 0h2m3 0h3m1 0h1m2 0h9m1 0h1m1 0h1M4 22.5h1m1 0h1m3 0h1m1 0h2m1 0h5m1 0h1m2 0h3m1 0h1m1 0h1M4 23.5h1m2 0h3m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1m1 0h1m2 0h2m2 0h1M4 24.5h1m1 0h1m3 0h7m1 0h4m2 0h5m1 0h3M12 25.5h4m4 0h3m1 0h1m3 0h5M4 26.5h7m2 0h1m1 0h2m2 0h2m1 0h3m1 0h1m1 0h3M4 27.5h1m5 0h1m1 0h1m2 0h2m1 0h2m3 0h2m3 0h1m2 0h1M4 28.5h1m1 0h3m1 0h1m1 0h2m5 0h1m1 0h1m2 0h5m1 0h3M4 29.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h3m1 0h1m2 0h1m1 0h4M4 30.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h4m3 0h7M4 31.5h1m5 0h1m5 0h1m1 0h1m1 0h1m3 0h1m2 0h1m1 0h1m1 0h1M4 32.5h7m1 0h1m2 0h1m5 0h3m4 0h3"/></svg>
 <p>Noch keinen Skipass? Hier scannen!</p><small class="no">Aufhängen: am Eingang</small></section>
 </div>
-<script>document.getElementById("n").oninput=e=>{const n=e.target.value.trim();document.getElementById("link").textContent=n?"https://stefgriebel.github.io/apres-ski/#name="+encodeURIComponent(n):""}</script>
+<div class="pin"><h2 class="no">Pin für den Reiseleiter</h2>
+<p class="no">Für den Button-Maker: Druckdurchmesser samt Umschlag eingeben, z. B. 70 mm für einen 59-mm-Button. Beim Drucken „Tatsächliche Größe“ wählen. Für Online-Druckereien: <a href="pin.png" download>pin.png herunterladen</a>.</p>
+<p class="no"><label>Druckdurchmesser in mm: <input id="mm" type="number" min="40" max="150" value="70"></label> <button id="pinPrint">Nur Pin drucken</button></p>
+<img id="pin" src="pin.png" alt="Pin: Selfie mit dem Reiseleiter, mit QR-Code"></div>
+<script>document.getElementById("n").oninput=e=>{const n=e.target.value.trim();document.getElementById("link").textContent=n?"https://stefgriebel.github.io/apres-ski/#name="+encodeURIComponent(n):""}
+const pin=document.getElementById("pin"), mm=document.getElementById("mm");
+mm.oninput=()=>{ const v=+mm.value; if(v>=40 && v<=150) pin.style.width=pin.style.height=v+"mm"; };
+document.getElementById("pinPrint").onclick=()=>{ document.body.classList.add("nurpin"); print(); };
+addEventListener("afterprint",()=>document.body.classList.remove("nurpin"));
+</script>
 </body></html>

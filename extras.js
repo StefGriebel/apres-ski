@@ -3,11 +3,23 @@
 const PARTY = {
   start: new Date("2026-12-11T18:00:00+01:00"),
   ende:  new Date("2026-12-12T06:00:00+01:00"),
+  /* true = Stempelkarte immer offen, false = nur während der Party */
+  barOffen: true,
+  /* p = Punkte, alk = zählt als Alkohol (Wasser-Hinweis, Slalom-Lenkung) */
   drinks: {
-    tee:   {e:"🍵", n:"Jagertee", p:1},
-    willi: {e:"🍐", n:"Willi",    p:1},
-    bier:  {e:"🍺", n:"Bier",     p:1},
-    wasser:{e:"💧", n:"Wasser",   p:2}
+    wasser:  {e:"💧", n:"Wasser", p:2},
+    cola:    {e:"🥤", n:"Coca-Cola", p:1},
+    almdudler:{e:"🌿", n:"Almdudler", p:1},
+    sekt0:   {e:"🍾", n:"Alkoholfreier Sekt", p:1},
+    bier0:   {e:"🍺", n:"Alkoholfreies Bier", p:1},
+    energy:  {e:"⚡", n:"Energy", p:1},
+    bier:    {e:"🍻", n:"Bier", p:1, alk:true},
+    radler:  {e:"🍋", n:"Radler", p:1, alk:true},
+    sekt:    {e:"🥂", n:"Sekt", p:1, alk:true},
+    aperol:  {e:"🍹", n:"Aperol Spritz", p:1, alk:true},
+    cuba:    {e:"🍸", n:"Cuba Libre", p:1, alk:true},
+    jaeger:  {e:"🥃", n:"Jägermeister", p:1, alk:true},
+    hirsch:  {e:"🦌", n:"Flying Hirsch", p:1, alk:true}
   },
   level: [[0,"Skihaserl"],[4,"Pistensau"],[8,"Lawinenopfer"],[12,"Hüttenlegende"]],
   aufgaben: [
@@ -20,7 +32,7 @@ const PARTY = {
     "Trink ein großes Wasser. Befehl der Pistenrettung!",
     "Sing den Refrain des aktuellen Liedes laut mit!",
     "Tausch mit jemandem für ein Lied die Mütze!",
-    "Mach ein Selfie mit dem Reiseleiter!",
+    "Finde den Reiseleiter, scann seinen Pin und mach ein Selfie!",
     "Sprich bis zum nächsten Getränk nur noch Tirolerisch!",
     "Finde jemanden, der schlechter Ski fährt als du!",
     "Halte einen Trinkspruch. Er muss sich reimen!",
@@ -43,7 +55,9 @@ const PARTY = {
     "klo-gondel3":  ["🚽","Gondel-Klo entdeckt"],
     "tanz-schnee9": ["🕺","Pistenraupe der Tanzfläche"],
     "jacke-lift4":  ["🧥","Garderoben-Bergwacht"],
-    "ofen-huette8": ["🥨","Buffet-Gipfelstürmer"]
+    "ofen-huette8": ["🥨","Buffet-Gipfelstürmer"],
+    /* Pin von Andreas: Abzeichen gibt es erst nach dem Selfie */
+    "andi5":        ["🤳","Selfie mit dem Reiseleiter"]
   },
   erfolge: {
     schnaps:["🥃","Schnapskontrolle überlebt"],
@@ -151,15 +165,17 @@ const smsg = $("#stampMsg");
 const getStamps = () => list("apres_stamps").filter(k=>Object.hasOwn(PARTY.drinks,k));
 const points = s => s.reduce((a,k)=>a+PARTY.drinks[k].p,0);
 const levelOf = p => PARTY.level.filter(l=>p>=l[0]).pop()[1];
+const isAlk = k => !!PARTY.drinks[k].alk;
+const barOffen = () => PARTY.barOffen || phase==="party";
 for(const [k,d] of Object.entries(PARTY.drinks))
-  $("#drinks").append(el("button",{className:"alt",onclick:()=>addStamp(k)},el("em",{textContent:d.e}),d.n));
+  $(d.alk?"#drinksAlk":"#drinksFrei").append(el("button",{className:"alt",onclick:()=>addStamp(k)},el("em",{textContent:d.e}),d.n));
 function paintStamps(){
   const s=getStamps(), p=points(s);
   $("#stamps").replaceChildren(...s.map(k=>el("span",{textContent:PARTY.drinks[k].e,title:PARTY.drinks[k].n})));
   $("#level").textContent=levelOf(p); $("#points").textContent=p+(p===1?" Punkt":" Punkte");
   $("#undo").hidden=!s.length;
-  document.querySelectorAll("#drinks button").forEach(b=>b.disabled=phase!=="party");
-  if(phase!=="party") smsg.textContent = phase==="vorher" ? "Die Bar öffnet am 11.12. um 18 Uhr." : "Die Bar ist zu. Trink ein Wasser!";
+  document.querySelectorAll("#drinks button").forEach(b=>b.disabled=!barOffen());
+  if(!barOffen()) smsg.textContent = phase==="vorher" ? "Die Bar öffnet am 11.12. um 18 Uhr." : "Die Bar ist zu. Trink ein Wasser!";
   else if(smsg.textContent.startsWith("Die Bar")) smsg.textContent="";
 }
 function addStamp(k){
@@ -168,7 +184,7 @@ function addStamp(k){
   const now=levelOf(points(s)), last=s.slice(-3);
   smsg.textContent = now!==old ? "Aufstieg! Du bist jetzt "+now+" 🎉"
     : k==="wasser" ? "Vernünftig! Doppelte Punkte 💧"
-    : last.length===3 && !last.includes("wasser") ? "Bergwacht empfiehlt: jetzt erst mal ein Wasser 💧"
+    : last.length===3 && last.every(isAlk) ? "Bergwacht empfiehlt: jetzt erst mal ein Wasser 💧"
     : pick(["Prost!","Hoch die Tassen!","Der Hüttenwirt nickt anerkennend.","Zefix, schmeckt!"]);
   paintStamps();
   if(now!==old) confetti();
@@ -255,7 +271,7 @@ function slalom(){
   const W=360, H=430, c=el("canvas",{width:W,height:H}), g=c.getContext("2d");
   const sc=el("span"), lives=el("span"), info=para(""), startBtn=btnEl("Losfahren",go);
   const d=dialog("Heimweg von der Hütte",c,el("div",{className:"score"},sc,lives),info,startBtn);
-  const drunk=Math.min(getStamps().filter(k=>k!=="wasser").length,10), keys={};
+  const drunk=Math.min(getStamps().filter(isAlk).length,10), keys={};
   let run=false,dragging=false,x,target,gates,trees,score,left,speed,spawn,t0,raf;
   info.textContent="Fahr durch die Tore und weich den Bäumen aus. Steuern: kippen, wischen oder Pfeiltasten."+(drunk?" Deine Stempel verzögern die Lenkung!":"");
   function reset(){ x=target=W/2; gates=[]; trees=[]; score=0; left=3; speed=130; spawn=0; }
@@ -391,7 +407,7 @@ function balance(){
 }
 
 /* ---------- Foto-Rahmen ---------- */
-function foto(){
+function foto(titel="40 Jahre · Ahl Kerch", fertig=null){
   const W=1080, H=1350, c=el("canvas",{width:W,height:H,hidden:true}), g=c.getContext("2d");
   const file=el("input",{type:"file",accept:"image/*",hidden:true});
   const size=el("input",{type:"range",min:200,max:1000,value:520,hidden:true});
@@ -420,7 +436,7 @@ function foto(){
     for(let i=0;i<W;i+=80) for(const y of [0,H-34]){ g.fillStyle="#e63946"; g.fillRect(i,y,40,34); g.fillStyle="#fff"; g.fillRect(i+40,y,40,34); }
     g.fillStyle="#e9c48f"; g.fillRect(0,H-244,W,210);
     g.textAlign="center"; g.textBaseline="middle";
-    g.fillStyle="#b00f1b"; text("40 Jahre · Ahl Kerch","Bungee, Impact, sans-serif",76,H-170);
+    g.fillStyle="#b00f1b"; text(titel,"Bungee, Impact, sans-serif",76,H-170);
     g.fillStyle="#3b2412"; text((myName()?myName()+" war dabei · ":"")+"11.12.2026 · Griebel-Tours","Inter, sans-serif",44,H-84);
     g.font="110px sans-serif"; g.fillText("⛷️",120,130); g.fillText("🍻",W-120,130);
   }
@@ -439,7 +455,7 @@ function foto(){
     const f=file.files[0]; if(!f) return;
     const u=URL.createObjectURL(f), i=new Image();
     i.onload=()=>{ img=i; c.hidden=size.hidden=share.hidden=false; choose.textContent="Anderes Foto"; choose.className="alt";
-      info.textContent="Zieh die Skibrille an die richtige Stelle. Der Regler ändert die Größe."; draw(); };
+      info.textContent="Zieh die Skibrille an die richtige Stelle. Der Regler ändert die Größe."; draw(); if(fertig) fertig(); };
     i.onerror=()=>{ info.textContent="Dieses Bild konnte ich nicht öffnen. Nimm bitte ein anderes."; };
     i.src=u; d.cleanup.push(()=>URL.revokeObjectURL(u));
   };
@@ -480,7 +496,7 @@ tile("🏔️","Lawine!",lawine);
 tile("🎿","Heimweg-Slalom",slalom);
 tile("🎱","Hütten-Bingo",bingo);
 tile("🧘","Gleichgewicht",balance);
-tile("📸","Foto-Rahmen",foto);
+tile("📸","Foto-Rahmen",()=>foto());
 tile("🏅","Abzeichen",showBadges);
 let installEvt=null;
 const install=tile("📲","App installieren",()=>{ installEvt.prompt(); install.hidden=true; });
@@ -493,7 +509,13 @@ function readHash(first){
   if(n){ store.set("apres_name",n); store.set("apres_asked","1"); }
   paintName();
   if(h.has("name") || h.has("ort")) history.replaceState(null,"",location.pathname+location.search);
-  if(o && Object.hasOwn(PARTY.orte,o)){
+  if(o==="andi5"){
+    const have=list("apres_badges").includes(o);
+    const d=dialog("Reiseleiter gefunden!",
+      el("div",{className:"big",textContent:have?"🤳 Abzeichen hast du schon. Noch ein Selfie?":"🤳 Deine Aufgabe: Selfie mit dem Reiseleiter!"}),
+      para(have?"Der Reiseleiter kann nicht genug von dir bekommen.":"Sobald das Foto im Rahmen ist, bekommst du das Abzeichen."),
+      btnEl("Los, Selfie!",()=>{ d.close(); foto("Selfie mit dem Reiseleiter",()=>award("andi5")); }));
+  } else if(o && Object.hasOwn(PARTY.orte,o)){
     const [e,t]=PARTY.orte[o], have=list("apres_badges").includes(o);
     const d=dialog(have?"Schon gefunden":"Abzeichen gefunden!",el("div",{className:"big",textContent:e+" "+t}),
       btnEl("Alle Abzeichen",()=>{ d.close(); showBadges(); }));
